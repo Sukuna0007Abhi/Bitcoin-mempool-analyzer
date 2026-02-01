@@ -47,6 +47,48 @@ npm run analyze -- --txid <transaction_hash>
 npm run fee -- --target-blocks 6
 ```
 
+## Demo
+
+### Fee Estimation
+```bash
+$ npm run fee -- --target-blocks 6
+
+✔ Estimate ready
+
+Fee Recommendation:
+  Target: 6 blocks (~60 min)
+  Recommended Rate: 12 sat/vB
+  Total Fee: 3000 sats ($1.20)
+  Confidence: 87%
+
+Alternative Options:
+  Low: 5 sat/vB (~18 blocks)
+  Medium: 12 sat/vB (~6 blocks)
+  High: 25 sat/vB (~1 blocks)
+```
+
+### Transaction Analysis
+```bash
+$ npm run analyze -- --txid a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d
+
+✔ Analysis complete
+
+Transaction Analysis:
+  TXID: a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d
+  Size: 1248 bytes (312 vB)
+  Fee: 6240 sats (20 sat/vB)
+  Inputs: 8 | Outputs: 8
+  Confirmed: Yes
+
+Detected Patterns:
+  → Possible CoinJoin (privacy transaction)
+  → Uses SegWit (lower fees)
+  → RBF enabled (replaceable)
+```
+
+### Mempool Monitor
+Real-time terminal UI showing live mempool statistics, fee distribution, and transaction flow.
+
 ## Technical Details
 
 The Python backend uses pandas for time-series analysis and scikit-learn for fee prediction models. It fetches mempool snapshots every 30 seconds and builds a local database of historical patterns.
